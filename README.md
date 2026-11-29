@@ -146,3 +146,9 @@ Vladimir Kocheshkov. See the [full contributor list](CONTRIBUTORS.md).
 
 Whydra's original code is licensed under the [Apache License, Version 2.0](LICENSE).
 See the [provenance inventory](docs/CODE_PROVENANCE.md) for third-party licenses and attributions.
+
+## Citation
+
+```
+﻿soon
+```

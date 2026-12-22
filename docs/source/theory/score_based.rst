@@ -61,6 +61,17 @@ The function ``whydra.algorithms.score_based.ges_search`` returns
 and ``score`` is the final score. Use ``local_score_BIC`` for continuous
 data and ``local_score_BDeu`` for discrete data.
 
+GES correctness is asymptotic. On a finite sample the forward phase may commit
+early to v-structures that are not in the truth, and the backward phase can only
+delete edges: if every individual deletion lowers the score, the search stops at
+a local optimum even though the true DAG scores higher. For such cases Whydra
+has an optional turning phase (``ges_search(..., turning=True)``, off by default)
+— a simplified variant of the turning phase of Hauser & Bühlmann (2012). It
+takes a DAG extension of the recovered class, tries reversing each directed
+edge, re-optimises the class with deletion → addition → deletion phases, and
+accepts the best reversal if the score strictly increased. The result is never
+worse than ordinary GES, but the search is several times slower.
+
 .. note::
 
    By default, ``max_operator_set=3`` limits the size of the auxiliary sets

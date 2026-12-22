@@ -8,6 +8,18 @@ Starting with an empty graph, the forward phase considers Insert moves.
 The backward phase then considers Delete moves to prune edges. After each
 accepted move, the algorithm computes the CPDAG of the new class. The
 estimated class depends on the data, the score, and the search limits.
+
+Phases run strictly forward-then-backward: forward reaches a superset of the
+true class, backward prunes it back. Interleaving them breaks the argument.
+
+That argument is asymptotic. On a finite sample the forward phase can commit
+early to v-structures that are not in the truth; the backward phase can only
+delete edges, every single deletion lowers the score, and the search stops in a
+local optimum that scores below the true DAG. ``turning=True`` adds an
+optional reversal phase after the two standard ones (off by default) — see
+:func:`_reversal_phase`. It accepts a move only on a strict score increase, so
+it never ends below plain GES and cannot leave a global optimum, which keeps
+the asymptotic guarantee intact.
 """
 
 import itertools
@@ -28,6 +40,7 @@ from ._ges_scan import (
 from .pdag import (
     complete_pdag,
     cpdag_matrix_to_general_graph,
+    dag_to_cpdag,
     exists_semidirected_path,
     is_clique,
     is_undirected,
@@ -332,6 +345,115 @@ def _backward_phase(
 
 
 # ---------------------------------------------------------------------------
+#  Optional reversal phase
+# ---------------------------------------------------------------------------
+
+
+def _is_acyclic(dag) -> bool:
+    indegree = dag.sum(0).astype(int)
+    stack = [i for i in range(dag.shape[0]) if indegree[i] == 0]
+    seen = 0
+    while stack:
+        u = stack.pop()
+        seen += 1
+        for v in np.flatnonzero(dag[u]):
+            indegree[v] -= 1
+            if indegree[v] == 0:
+                stack.append(int(v))
+    return seen == dag.shape[0]
+
+
+def _within_max_parents(dag, max_parents) -> bool:
+    return max_parents is None or int(dag.sum(0).max(initial=0)) <= max_parents
+
+
+def _reoptimise(C, cache, p, max_operator_set, max_parents, min_delta, verify_deltas):
+    """Backward, forward, backward from a given class (verbose off: inner search)."""
+    C, _ = _backward_phase(
+        C, cache, p, max_operator_set, min_delta, False, verify_deltas
+    )
+    C, _ = _forward_phase(
+        C, cache, p, max_operator_set, max_parents, min_delta, False, verify_deltas
+    )
+    C, _ = _backward_phase(
+        C, cache, p, max_operator_set, min_delta, False, verify_deltas
+    )
+    return C
+
+
+def _reversal_phase(
+    C,
+    cache,
+    p,
+    max_operator_set,
+    max_parents,
+    min_delta,
+    verbose,
+    verify_deltas=False,
+    tol=1e-6,
+):
+    """Escape local optima by reversing a compelled edge and re-optimising.
+
+    Takes one DAG extension of the class, tries reversing each compelled
+    (directed in the CPDAG) edge that keeps it acyclic, re-optimises the
+    resulting class with backward -> forward -> backward, and accepts the best
+    candidate if the final score beats the current one by more than
+    ``max(min_delta, tol)`` and no node of its DAG extension has more than
+    ``max_parents`` parents. Repeats until no candidate is accepted.
+
+    This is a simplification of the turning phase of Hauser & Bühlmann (2012),
+    not their Turn operator: a reversal is judged after re-optimisation, so a
+    reversal that lowers the score on its own is still taken if it leads
+    somewhere better. On the benchmarks that motivated it this mattered more
+    than covering the full Turn neighbourhood — the exact Turn operator
+    recovered almost none of the local optima, because in most of them no
+    single reversal raises the score. Reversing an edge that is undirected in
+    the CPDAG does not change the class, so those are skipped.
+
+    Returns ``(C, number of accepted reversals)``.
+    """
+    threshold = max(min_delta, tol)
+    current = total_score(C, cache)
+    steps = 0
+    while True:
+        dag = pdag_to_dag(C).astype(np.int8)
+        best = None
+        for u, v in zip(*np.nonzero(dag), strict=False):
+            if C[v, u]:
+                continue
+            reversed_dag = dag.copy()
+            reversed_dag[u, v], reversed_dag[v, u] = 0, 1
+            if not _is_acyclic(reversed_dag) or not _within_max_parents(
+                reversed_dag, max_parents
+            ):
+                continue
+            candidate = _reoptimise(
+                dag_to_cpdag(reversed_dag),
+                cache,
+                p,
+                max_operator_set,
+                max_parents,
+                min_delta,
+                verify_deltas,
+            )
+            extension = pdag_to_dag(candidate)
+            if extension is None or not _within_max_parents(extension, max_parents):
+                continue
+            score = total_score(candidate, cache)
+            if score > current + threshold and (best is None or score > best[0]):
+                best = (score, candidate, int(u), int(v))
+        if best is None:
+            return C, steps
+        score, C, u, v = best
+        if verbose:
+            print(
+                f"[GES] Reverse({u} -> {v}) + reoptimise: score {current:.6f} -> {score:.6f}"
+            )
+        current = score
+        steps += 1
+
+
+# ---------------------------------------------------------------------------
 #  Entry point
 # ---------------------------------------------------------------------------
 
@@ -350,6 +472,7 @@ def ges_search(
     bic_backend="auto",
     n_jobs=1,
     parallel_backend="auto",
+    turning=False,
 ):
     """Run GES and return ``(CPDAG as GeneralGraph, total score)``.
 
@@ -371,6 +494,13 @@ def ges_search(
     path for tiny inputs, BDeu and custom scorers. ``n_jobs`` and an explicit
     ``parallel_backend`` control Gram batches; automatic execution stays
     serial because measured dispatch overhead outweighs the numerical work.
+
+    ``turning=True`` runs :func:`_reversal_phase` after the backward phase;
+    ``False`` (default) leaves the search exactly as plain GES. With the phase
+    on, ``stats`` also gets ``ges_turns`` (accepted reversals) and
+    ``ges_score_plain`` (score before the phase); ``ges_insert_steps`` /
+    ``ges_delete_steps`` keep counting the standard phases only. The phase
+    costs several times the plain search.
     """
     from ..graph_core.validation import effective_n_jobs
 
@@ -422,6 +552,22 @@ def ges_search(
             verify_deltas,
             enumeration,
         )
+        if turning:
+            score_plain = total_score(C, cache)
+            if score_plain is None:
+                raise AssertionError(
+                    "GES produced a CPDAG with no consistent extension"
+                )
+            C, turns = _reversal_phase(
+                C,
+                cache,
+                p,
+                max_operator_set,
+                max_parents,
+                min_delta,
+                verbose,
+                verify_deltas,
+            )
     elapsed = time.perf_counter() - t0
 
     # Report the original objective of the selected class even when an opt-in
@@ -466,6 +612,8 @@ def ges_search(
                 ges_factor_hits=cache._covariance.factor_hits,
                 ges_factor_misses=cache._covariance.factor_misses,
             )
+        if turning:
+            stats.update(ges_turns=turns, ges_score_plain=float(score_plain))
 
     graph = cpdag_matrix_to_general_graph(C, node_names)
     graph.graph_kind = "cpdag"

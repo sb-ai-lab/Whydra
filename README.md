@@ -85,6 +85,10 @@ For PC and the FCI family, use `fisherz` for continuous data and `chisq` for dis
 For Greedy Equivalence Search (GES), import `ges_search` from
 `whydra.algorithms.score_based`.
 
+For experimental GRaSP from a covariance matrix, import
+`grasp_from_covariance` from the same module. The search uses the
+Gaussian SEM-BIC score.
+
 ## CUDA
 
 PC-stable, FCI-stable, and RAI-stable support `device="cuda"`. With CUDA-enabled

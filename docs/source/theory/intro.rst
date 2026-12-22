@@ -8,7 +8,7 @@ Causal discovery estimates causal structure from data. In a causal DAG
 represent direct causal relationships.
 
 Observational data often identify only a class of graphs that imply the same
-conditional independencies. PC-stable and GES return a CPDAG. A directed edge
+conditional independencies. PC-stable, GES, and GRaSP return a CPDAG. A directed edge
 has the same orientation in every DAG in the class. An undirected edge can
 point in different directions in different DAGs. FCI allows for hidden common
 causes and selection bias. It returns a PAG, which represents a Markov
@@ -56,6 +56,9 @@ Algorithms in Whydra
    * - :ref:`GES <alg-ges>`
      - Greedy Equivalence Search
      - Searches greedily over equivalence classes. Returns a CPDAG and its score.
+   * - :ref:`GRaSP <alg-grasp>`
+     - Greedy Relaxations of the Sparsest Permutation
+     - Searches over permutations scored by SEM-BIC. Returns a CPDAG.
    * - `PCMCI <https://pmc.ncbi.nlm.nih.gov/articles/PMC6881151/>`_
      - PC + Momentary Conditional Independence
      - Searches for lagged relationships in a single time series.

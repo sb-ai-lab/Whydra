@@ -67,6 +67,31 @@ data and ``local_score_BDeu`` for discrete data.
    in insertion and deletion operators. Set ``max_operator_set=None`` to
    remove this limit. The cost of enumeration depends on graph density.
 
+.. _alg-grasp:
+
+GRaSP
+~~~~~
+
+GRaSP (Greedy Relaxations of the Sparsest Permutation) is experimental.
+It searches over permutations of the variables. Each permutation induces a DAG by selecting
+parents of a node from the variables that precede it. The search applies
+tucks: a child, together with ancestors that lie between it and one of
+its parents, moves to just before that parent. A tuck is accepted when it
+raises the score of the induced DAG.
+`Lam, Andrews, and Ramsey (2022) <https://proceedings.mlr.press/v180/lam22a.html>`_
+
+In Whydra, ``whydra.algorithms.score_based.grasp_from_covariance`` takes a
+covariance matrix and a sample size. The Gaussian SEM-BIC score depends
+on the observations only through those two quantities. Residual variances
+are Schur complements of the supplied matrix. The default penalty
+discount is 2. The function returns a CPDAG. The final score is stored in
+``graph.metadata["grasp_score"]``.
+
+The search starts from the column order of the matrix and does not shuffle
+candidates, so the same inputs produce the same graph. Depth limits bound
+the depth-first search over score-preserving tucks. GES is a different
+algorithm and is not a substitute for this search.
+
 .. _alg-dag-gnn:
 
 DAG-GNN

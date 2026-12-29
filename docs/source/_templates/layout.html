@@ -1,0 +1,12 @@
+{% extends "!layout.html" %}
+
+{# The logo leads to the project site. "docs" in the breadcrumbs leads to the first page. #}
+{% block sidebartitle %}
+<a href="https://whydra.ai/" title="whydra.ai"><img class="logo" src="{{ logo_url }}" alt="Whydra"></a>
+{% include "searchbox.html" %}
+{% endblock %}
+
+{% block mobile_nav %}
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="https://whydra.ai/" title="whydra.ai"><img class="logo" src="{{ logo_url }}" alt="Whydra"></a>
+{% endblock %}

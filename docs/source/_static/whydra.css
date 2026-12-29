@@ -1,0 +1,6 @@
+/* The logo in the sidebar and in the bar at the top of the page on phones. */
+.wy-side-nav-search > a img.logo { width: auto; height: 46px; padding: 0; }
+.wy-nav-top img.logo {
+  width: auto; height: 36px; margin: 0; padding: 0;
+  border-radius: 0; background: none; vertical-align: middle;
+}

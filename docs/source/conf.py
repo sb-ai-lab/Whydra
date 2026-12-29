@@ -14,11 +14,16 @@ extensions = ["myst_parser", "sphinx.ext.mathjax"]
 myst_enable_extensions = ["dollarmath"]
 myst_heading_anchors = 3
 
+templates_path = ["_templates"]
+html_static_path = ["_static"]
+html_css_files = ["whydra.css"]
+html_logo = "_static/whydra-logo.svg"
 html_theme = "sphinx_rtd_theme"
 html_theme_options = {
     "navigation_depth": 4,
     "collapse_navigation": False,
     "titles_only": False,
+    "style_nav_header_background": "#0a0a0a",
 }
 
 

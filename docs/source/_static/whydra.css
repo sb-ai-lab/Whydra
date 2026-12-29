@@ -1,3 +1,7 @@
+/* Keep the logo and the search in view: the theme scrolls the sidebar to the current page. */
+.wy-side-scroll { scroll-padding-top: 130px; }
+.wy-side-nav-search { position: sticky; top: 0; }
+
 /* The logo in the sidebar and in the bar at the top of the page on phones. */
 .wy-side-nav-search > a img.logo { width: auto; height: 46px; padding: 0; }
 .wy-nav-top img.logo {

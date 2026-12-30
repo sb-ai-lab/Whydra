@@ -146,3 +146,13 @@ GES
    insert and delete operators. ``None`` removes the cap.
 
    :doc:`CPU execution settings <../guides/cpu-performance>`.
+
+GRaSP
+~~~~~
+
+.. py:function:: whydra.algorithms.score_based.grasp_from_covariance(covariance, n, *, score="sem_bic", node_names=None, depth=3, uncovered_depth=1, nonsingular_depth=1, penalty_discount=2.0, verbose=False)
+
+   Returns a CPDAG learned by GRaSP from a covariance matrix and sample
+   size. ``score`` must be ``"sem_bic"``. ``depth``,
+   ``uncovered_depth``, and ``nonsingular_depth`` bound the tuck search.
+   ``penalty_discount`` is the SEM-BIC multiplier on ``k log n``.

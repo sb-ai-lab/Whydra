@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add experimental H² (Heterogeneous Hybrid) causal discovery for partially overlapping multisite datasets.
+
 ## 0.2.1
 
 - Prevent directed cycles in RAI-stable’s final graph orientation on CPU and CUDA.

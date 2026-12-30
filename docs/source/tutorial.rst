@@ -79,6 +79,8 @@ Supported Algorithms
 - DAG-GNN uses a neural network to estimate directed edges.
 - PCMCI, PCMCI+, and J-PCMCI+ analyze time series.
 - Call ``whydra.algorithms.score_based.ges_search`` to run GES.
+- Call ``whydra.algorithms.score_based.grasp_from_covariance`` to run
+  GRaSP on a covariance matrix.
 
 :py:func:`whydra.available_standalone_algorithms` lists the class names.
 See :doc:`api/modules` for algorithm aliases and result types.
@@ -239,6 +241,31 @@ available for continuous data and ``local_score_BDeu`` for discrete data.
 Use the same data and objective function to compare graph scores.
 
 :doc:`GES assumptions and search limits <theory/score_based>`.
+
+GRaSP Search
+~~~~~~~~~~~~
+
+GRaSP searches over permutations and scores each induced DAG with
+Gaussian SEM-BIC. Pass a covariance matrix and the sample size.
+The function returns a CPDAG. The score is stored in
+``graph.metadata["grasp_score"]``.
+
+.. code-block:: python
+
+   import numpy as np
+
+   from whydra.algorithms.score_based import grasp_from_covariance
+
+   rng = np.random.default_rng(29)
+   x, noise = rng.normal(size=(2, 500))
+   data = np.column_stack((x, 0.8 * x + noise))
+   centered = data - data.mean(axis=0)
+   covariance = (centered.T @ centered) / len(data)
+   graph = grasp_from_covariance(covariance, len(data), node_names=["x", "y"])
+
+   print([str(edge) for edge in graph.get_graph_edges()])
+
+:doc:`GRaSP assumptions and search limits <theory/score_based>`.
 
 .. _benchmark-cases:
 

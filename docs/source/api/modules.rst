@@ -18,13 +18,26 @@ layout.
 Algorithms
 ----------
 
+Multisite Search
+~~~~~~~~~~~~~~~~
+
+.. py:class:: whydra.algorithms.multisite.H2Search(c1_classifier=None, tau=0.6, prune=True, seed=0)
+
+   Object-oriented H² interface. Call ``run(datasets, variables, design=...)``.
+   The optional C1 classifier is used only on the C1 fallback path.
+
+.. py:function:: whydra.algorithms.multisite.h2_search(datasets, variables, **kwargs)
+
+   Convenience facade for :class:`whydra.algorithms.multisite.H2Search`.
+   See :ref:`multisite` for designs, assumptions, parameters, and output metadata.
+
+Standalone Algorithm Factory
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 .. toctree::
    :maxdepth: 1
 
    generated/whydra.algorithms.wrappers.run_standalone_algorithm
-
-Algorithm Factory
-~~~~~~~~~~~~~~~~~
 
 .. py:module:: whydra
 
@@ -146,3 +159,13 @@ GES
    insert and delete operators. ``None`` removes the cap.
 
    :doc:`CPU execution settings <../guides/cpu-performance>`.
+
+GRaSP
+~~~~~
+
+.. py:function:: whydra.algorithms.score_based.grasp_from_covariance(covariance, n, *, score="sem_bic", node_names=None, depth=3, uncovered_depth=1, nonsingular_depth=1, penalty_discount=2.0, verbose=False)
+
+   Returns a CPDAG learned by GRaSP from a covariance matrix and sample
+   size. ``score`` must be ``"sem_bic"``. ``depth``,
+   ``uncovered_depth``, and ``nonsingular_depth`` bound the tuck search.
+   ``penalty_discount`` is the SEM-BIC multiplier on ``k log n``.

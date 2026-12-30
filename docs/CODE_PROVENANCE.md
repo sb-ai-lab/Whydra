@@ -54,6 +54,28 @@ the causal-learn copyright notice (copyright 2022 cmu-phil).
 [FCI source in causal-learn](https://github.com/py-why/causal-learn/blob/0.1.4.5/causallearn/search/ConstraintBased/FCI.py#L153-L244) &middot;
 [MIT notice](https://github.com/py-why/causal-learn/blob/0dacacf36390e3084704636bc3c36e82e35ee0cc/LICENSE)
 
+### GRaSP
+
+The GRaSP search in `whydra.algorithms.score_based.grasp` is a native
+implementation of Lam, Andrews, and Ramsey (UAI 2022). It is not a port
+of Tetrad or causal-learn. The Gaussian SEM-BIC score is computed from a
+covariance matrix and sample size.
+
+[Whydra implementation](../whydra/algorithms/score_based/grasp.py) &middot;
+[GRaSP paper](https://proceedings.mlr.press/v180/lam22a.html)
+
+### H² and C1
+
+The H² implementation adapts the authors' research code for EM covariance
+completion, bridge construction, and tier-based graph assembly. Whydra
+removes research runners, JVM calls, and result-file handling, and uses the
+native covariance-based GRaSP implementation. C1 accepts an optional
+caller-supplied classifier through a generic ``predict_proba`` interface.
+
+[Whydra implementation](../whydra/algorithms/multisite/h2.py) &middot;
+[GRaSP paper](https://proceedings.mlr.press/v180/lam22a.html) &middot;
+[Meek orientation rules](https://proceedings.mlr.press/v33/meek95.html)
+
 ### SCMGen numerical functions
 
 `truth.py` contains the coefficients and implementation of Wichura's

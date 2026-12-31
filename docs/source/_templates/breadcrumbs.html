@@ -1,0 +1,9 @@
+{% extends "!breadcrumbs.html" %}
+
+{% block breadcrumbs %}
+<li><a href="{{ pathto(root_doc) }}">docs</a></li>
+{%- for doc in parents %}
+<li class="breadcrumb-item"><a href="{{ doc.link|e }}">{{ doc.title }}</a></li>
+{%- endfor %}
+<li class="breadcrumb-item active">{{ title }}</li>
+{% endblock %}

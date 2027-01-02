@@ -84,7 +84,7 @@ jobs:
           suite="$RUNNER_TEMP/whydra-release-tests"
           mkdir "$suite"
           tar -xzf "dist/$stem.tar.gz" -C "$suite" --strip-components=1 \
-            "$stem/tests" "$stem/pyproject.toml" "$stem/setup.py"
+            "$stem/tests" "$stem/pyproject.toml" "$stem/setup.py" "$stem/README.md"
           cd "$suite"
           # Source-integrity tests read package files relative to the test directory.
           installed=$("$py" -I -c 'import sysconfig; print(sysconfig.get_path("purelib"))')

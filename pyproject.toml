@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "whydra"
 dynamic = ["version"]
-description = "A library for causal graph building and uplift effect estimation in banking enterprise settings"
+description = "Fast causal discovery for Python"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -34,7 +34,9 @@ dependencies = [
 ]
 
 [project.urls]
+Homepage = "https://whydra.ai/"
 Documentation = "https://sb-ai-lab.github.io/Whydra/"
+GitHub = "https://github.com/sb-ai-lab/Whydra"
 
 [project.optional-dependencies]
 io = ["pyarrow>=15,<21"]

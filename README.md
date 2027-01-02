@@ -1,6 +1,8 @@
 <h1>
-  <img src="docs/whydra-logo_black.svg#gh-dark-mode-only" width="640" alt="Whydra — Hybrid Discovery Toolkit">
-  <img src="docs/whydra-logo_white.svg#gh-light-mode-only" width="640" alt="Whydra — Hybrid Discovery Toolkit">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sb-ai-lab/Whydra/main/docs/whydra-logo_black.svg">
+    <img src="https://raw.githubusercontent.com/sb-ai-lab/Whydra/main/docs/whydra-logo_white.svg" width="640" alt="Whydra — Hybrid Discovery Toolkit">
+  </picture>
 </h1>
 
 [![Public main CI](https://github.com/sb-ai-lab/Whydra/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/sb-ai-lab/Whydra/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
@@ -8,7 +10,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/whydra)](https://pypi.org/project/whydra/)
 [![Supported Python versions](https://img.shields.io/pypi/pyversions/whydra)](https://pypi.org/project/whydra/)
 [![Documentation](https://img.shields.io/badge/docs-guides%20%26%20API-blue)](https://sb-ai-lab.github.io/Whydra/)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/sb-ai-lab/Whydra/blob/main/LICENSE)
 [![Website: whydra.ai](https://img.shields.io/badge/whydra.ai-006145)](https://whydra.ai/)
 [![CPU bench](https://img.shields.io/badge/CPU-bench-blue)](https://github.com/Causal-Fin-AI/whydra-classical-cd-benchmarks)
 [![CUDA bench](https://img.shields.io/badge/CUDA-bench-006145)](https://github.com/Causal-Fin-AI/whydra-classical-cd-cuda-benchmarks)
@@ -94,7 +96,7 @@ PyTorch and the CUDA toolkit installed, build the extensions from the repository
 python setup.py build_ext --inplace
 ```
 
-See the [CUDA guide](docs/cuda.md) for supported tests, device selection, and limitations.
+See the [CUDA guide](https://github.com/sb-ai-lab/Whydra/blob/main/docs/cuda.md) for supported tests, device selection, and limitations.
 
 
 ## Development
@@ -131,23 +133,23 @@ coverage gate.
 ## Contributors
 
 <p>
-<a href="https://github.com/dwemer8"><img src="docs/contributors/dwemer8.png" alt="dwemer8" width="48" height="48"></a>
-<a href="https://github.com/Eighonet"><img src="docs/contributors/Eighonet.png" alt="Eighonet" width="48" height="48"></a>
-<a href="https://github.com/lange-am"><img src="docs/contributors/lange-am.png" alt="lange-am" width="48" height="48"></a>
-<a href="https://github.com/Muxas"><img src="docs/contributors/Muxas.png" alt="Muxas" width="48" height="48"></a>
-<a href="https://github.com/MVVladimir"><img src="docs/contributors/MVVladimir.png" alt="MVVladimir" width="48" height="48"></a>
-<a href="https://github.com/promsoft"><img src="docs/contributors/promsoft.png" alt="promsoft" width="48" height="48"></a>
-<a href="https://github.com/sergeyklitnyy2005"><img src="docs/contributors/sergeyklitnyy2005.png" alt="sergeyklitnyy2005" width="48" height="48"></a>
-<a href="https://github.com/Widlar"><img src="docs/contributors/Widlar.png" alt="Widlar" width="48" height="48"></a>
+<a href="https://github.com/dwemer8"><img src="https://raw.githubusercontent.com/sb-ai-lab/Whydra/main/docs/contributors/dwemer8.png" alt="dwemer8" width="48" height="48"></a>
+<a href="https://github.com/Eighonet"><img src="https://raw.githubusercontent.com/sb-ai-lab/Whydra/main/docs/contributors/Eighonet.png" alt="Eighonet" width="48" height="48"></a>
+<a href="https://github.com/lange-am"><img src="https://raw.githubusercontent.com/sb-ai-lab/Whydra/main/docs/contributors/lange-am.png" alt="lange-am" width="48" height="48"></a>
+<a href="https://github.com/Muxas"><img src="https://raw.githubusercontent.com/sb-ai-lab/Whydra/main/docs/contributors/Muxas.png" alt="Muxas" width="48" height="48"></a>
+<a href="https://github.com/MVVladimir"><img src="https://raw.githubusercontent.com/sb-ai-lab/Whydra/main/docs/contributors/MVVladimir.png" alt="MVVladimir" width="48" height="48"></a>
+<a href="https://github.com/promsoft"><img src="https://raw.githubusercontent.com/sb-ai-lab/Whydra/main/docs/contributors/promsoft.png" alt="promsoft" width="48" height="48"></a>
+<a href="https://github.com/sergeyklitnyy2005"><img src="https://raw.githubusercontent.com/sb-ai-lab/Whydra/main/docs/contributors/sergeyklitnyy2005.png" alt="sergeyklitnyy2005" width="48" height="48"></a>
+<a href="https://github.com/Widlar"><img src="https://raw.githubusercontent.com/sb-ai-lab/Whydra/main/docs/contributors/Widlar.png" alt="Widlar" width="48" height="48"></a>
 </p>
 
 Early contributors also include alaptev, Anna Raginova, and
-Vladimir Kocheshkov. See the [full contributor list](CONTRIBUTORS.md).
+Vladimir Kocheshkov. See the [full contributor list](https://github.com/sb-ai-lab/Whydra/blob/main/CONTRIBUTORS.md).
 
 ## License and code provenance
 
-Whydra's original code is licensed under the [Apache License, Version 2.0](LICENSE).
-See the [provenance inventory](docs/CODE_PROVENANCE.md) for third-party licenses and attributions.
+Whydra's original code is licensed under the [Apache License, Version 2.0](https://github.com/sb-ai-lab/Whydra/blob/main/LICENSE).
+See the [provenance inventory](https://github.com/sb-ai-lab/Whydra/blob/main/docs/CODE_PROVENANCE.md) for third-party licenses and attributions.
 
 ## Benchmarking
 
